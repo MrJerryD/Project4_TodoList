@@ -9,35 +9,37 @@
     <!--thymeleaf header-->
         <div th:replace="layaous/header.html"></div>
 
-        <div class="presentation">
-            <img src="https://shtoggy.com/img/promoForGambling.png" alt="image">
-            <h2>TODO LIST </h2>
-            <p>Информация о чем-то</p>
-        </div>
+        <main class="container">
+            <div class="todo-wrapper">
 
+                <form th:action="@{/add}" method="post" class="todo-form">
+                    <input type="text" name="title" placeholder="Новая задача..." required>
+                    <button type="submit">Add</button>
+                </form>
 
-    <main class="container">
+                <table class="todo-table">
+                    <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Important</th>
+                    </tr>
+                    </thead>
 
-        <form th:action="@{/add}" method="post" class="todo-form">
-            <input type="text" name="title" placeholder="Новая задача..." required>
-            <button type="submit">Add</button>
-        </form>
+                    <tbody>
+                    <tr th:each="el : ${items}">
+                        <td th:text="${el.title}"></td>
+                        <td th:text="${el.description}"></td>
+                        <td th:text="${el.completed} ? 'Done' : 'Active'"></td>
+                        <td th:text="${el.important} ? '⭐' : '❌'"></td>
+                    </tr>
+                    </tbody>
+                </table>
 
-        <div class="todo-list">
-            <div class="todo-item" th:each="item : ${items}">
-            <span th:text="${item.title}"
-                  th:classappend="${item.completed} ? 'done' : ''"></span>
-
-                <div class="actions">
-                    <a th:href="@{'/done/' + ${item.id}}">✔</a>
-                    <a th:href="@{'/important/' + ${item.id}}">⭐</a>
-                    <a th:href="@{'/delete/' + ${item.id}}">❌</a>
-                </div>
             </div>
-        </div>
 
-    </main>
-
+        </main>
 
     <!--thymeleaf footer-->
         <div th:replace="layaous/footer.html"></div>

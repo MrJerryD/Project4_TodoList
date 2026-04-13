@@ -1,7 +1,7 @@
 <header class="container" xmlns:th="http://www.thymeleaf.org" th:fragment="header">
-  <span class="logo">TODO List</span>
-  <nav>
-    <a href="/">General</a>
-    <a href="/about-us">About</a>
-  </nav>
+    <span class="logo">TODO List</span>
+    <nav>
+        <a th:href="@{/}">General</a>
+        <a th:href="@{/about-us}">About</a>
+    </nav>
 </header>
