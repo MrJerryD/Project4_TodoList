@@ -16,6 +16,28 @@
         </div>
 
 
+    <main class="container">
+
+        <form th:action="@{/add}" method="post" class="todo-form">
+            <input type="text" name="title" placeholder="Новая задача..." required>
+            <button type="submit">Add</button>
+        </form>
+
+        <div class="todo-list">
+            <div class="todo-item" th:each="item : ${items}">
+            <span th:text="${item.title}"
+                  th:classappend="${item.completed} ? 'done' : ''"></span>
+
+                <div class="actions">
+                    <a th:href="@{'/done/' + ${item.id}}">✔</a>
+                    <a th:href="@{'/important/' + ${item.id}}">⭐</a>
+                    <a th:href="@{'/delete/' + ${item.id}}">❌</a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
 
     <!--thymeleaf footer-->
         <div th:replace="layaous/footer.html"></div>
