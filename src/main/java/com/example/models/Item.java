@@ -11,11 +11,17 @@ import lombok.ToString;
 @Setter
 public class Item {
     // id, title, desc, image, price
+    // id, title, completed, important, description
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private String title; // текст задачи
 
+    private boolean completed; // сделано или нет
 
+    private boolean important; // важная или нет
+
+    private String description; // описание
 }
