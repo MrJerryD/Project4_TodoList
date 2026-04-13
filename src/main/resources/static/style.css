@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+body {
+    background: linear-gradient(135deg, #40395e, #2b2540);
+    font-family: 'Merriweather', cursive;
+    font-weight: 300;
+    color: #fff;
+}
+
+.container {
+    width: 1258px;
+    margin: 0 auto;
+}
+
+/*------------Header------------*/
+a {
+    text-decoration: none;
+    color: #a8ff60;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #d26bff;
+}
+
+header.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 40px auto 20px;
+    padding: 15px 25px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+}
+
+header .logo {
+    color: #ff7bff;
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+header nav a {
+    margin-left: 25px;
+    font-size: 16px;
+    position: relative;
+}
+
+header nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    width: 0%;
+    height: 2px;
+    background: #a8ff60;
+    transition: 0.3s;
+    transform: translateX(-50%);
+}
+
+header nav a:hover::after {
+    width: 100%;
+}
+/*----------------------------*/
+
+
+/*------------UP BODY------------*/
+div.block {
+    width: 100%;
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-bottom-width: 2px;
+    background: rgba(255,255,255,0.05);
+    line-height: 170%;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.presentation {
+    float: left;
+    width: 100%;
+    background: linear-gradient(135deg, #7b2a93, #4a1760);
+    padding: 60px 200px;
+    box-sizing: border-box;
+    margin-bottom: 70px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.presentation h2 {
+    color: white;
+    font-size: 40px;
+    padding-top: 90px;
+}
+
+.presentation p {
+    color: #b7ffda;
+    font-size: 17px;
+    padding-top: 10px;
+    max-width: 400px;
+}
+
+.presentation img {
+    float: right;
+    width: 320px;
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+.presentation img:hover {
+    transform: scale(1.1);
+}
+/*----------------------------*/
+
+/*.items {*/
+/*    display: flex;*/
+/*    float: left;*/
+/*    flex-wrap: wrap;*/
+/*    justify-content: space-between;*/
+/*    gap: 20px;*/
+/*}*/
+
+/*.items > div { !* ко всем div внутри*!*/
+/*    width: 30%;*/
+/*    margin-bottom: 30px;*/
+/*    background: rgba(0,0,0,0.6);*/
+/*    padding: 30px;*/
+/*    box-sizing: border-box;*/
+/*    border-radius: 20px;*/
+/*    transition: all 0.3s ease;*/
+/*    position: relative;*/
+/*    overflow: hidden;*/
+/*}*/
+
+/*.items > div:hover {*/
+/*    transform: translateY(-8px);*/
+/*    box-shadow: 0 10px 25px rgba(0,0,0,0.4);*/
+/*}*/
+
+/*.items > div h3 {*/
+/*    color: white;*/
+/*    margin: 10px 0;*/
+/*    font-size: 24px;*/
+/*}*/
+
+/*.items > div p {*/
+/*    color: #ddd;*/
+/*    font-size: 15px;*/
+/*}*/
+
+/*.items > div span { !*price*!*/
+/*    background: linear-gradient(135deg, #ffcbcb, #ff8fab);*/
+/*    padding: 10px 15px;*/
+/*    position: relative;*/
+/*    top: 30px;*/
+/*    font-weight: 700;*/
+/*    color: #2b2540;*/
+/*    border-radius: 8px;*/
+/*    display: inline-block;*/
+/*}*/
+
+/*add-item*/
+/*form input, form textarea {*/
+/*    width: 320px;*/
+/*    padding: 12px 15px;*/
+/*    border-radius: 8px;*/
+/*    border: 1px solid rgba(255,255,255,0.2);*/
+/*    font-size: 15px;*/
+/*    font-family: 'Merriweather', cursive;*/
+/*    display: block;*/
+/*    margin-top: 20px;*/
+/*    resize: none;*/
+/*    background: rgba(255,255,255,0.05);*/
+/*    color: white;*/
+/*    outline: none;*/
+/*    transition: 0.3s;*/
+/*}*/
+
+/*form input:focus, form textarea:focus {*/
+/*    border-color: #a8ff60;*/
+/*    box-shadow: 0 0 10px rgba(168,255,96,0.3);*/
+/*}*/
+
+/*form button {*/
+/*    margin-top: 20px;*/
+/*    padding: 12px 20px;*/
+/*    border: 0;*/
+/*    border-radius: 8px;*/
+/*    color: white;*/
+/*    cursor: pointer;*/
+/*    background: linear-gradient(135deg, cadetblue, #5f9ea0);*/
+/*    transition: all 0.3s ease;*/
+/*    font-size: 15px;*/
+/*}*/
+
+/*form button:hover {*/
+/*    background: linear-gradient(135deg, #ffcbcb, #ff8fab);*/
+/*    transform: translateY(-2px);*/
+/*}*/
+/*!*end add-item*!*/
+
+footer {
+    float: left;
+    width: 100%;
+    margin: 50px 0 100px 0;
+    text-align: center;
+    color: #aaa;
+    font-size: 14px;
+}

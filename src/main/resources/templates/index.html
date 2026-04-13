@@ -3,8 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
-<body>
-<h1>Hello</h1>
-</body>
+    <body>
+    <!--thymeleaf header-->
+        <div th:replace="layaous/header.html"></div>
+
+        <div class="presentation">
+            <img src="https://shtoggy.com/img/promoForGambling.png" alt="image">
+            <h2>TODO LIST </h2>
+            <p>Информация о чем-то</p>
+        </div>
+
+    <!--thymeleaf footer-->
+        <div th:replace="layaous/footer.html"></div>
+    </body>
 </html>

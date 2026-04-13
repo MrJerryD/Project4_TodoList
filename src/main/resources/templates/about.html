@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ABOUT</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+    <body>
+    <!--thymeleaf header-->
+    <div th:replace="layaous/header.html"></div>
+
+            <main class="container">
+                <div class="block">
+                    <p th:text="'Hello ' + ${name} "></p>
+                </div>
+            </main>
+
+        <!--thymeleaf footer-->
+        <div th:replace="layaous/footer.html"></div>
+    </body>
+</html>
