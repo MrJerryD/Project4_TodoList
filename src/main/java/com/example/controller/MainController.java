@@ -2,6 +2,7 @@ package com.example.controller;
 
 import com.example.models.Item;
 import com.example.repository.ItemRepository;
+import com.example.service.ItemService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,6 +20,9 @@ public class MainController {
     @Autowired
     private ItemRepository itemRepository;
 
+    @Autowired
+    private ItemService itemService;
+
     // Create
     @GetMapping("/")
     public String index(Model model) {
@@ -30,11 +34,7 @@ public class MainController {
     public String add(@RequestParam String title,
                       @RequestParam String description,
                       @RequestParam(required = false) boolean important){
-        Item item = new Item();
-        item.setTitle(title);
-        item.setDescription(description);
-        item.setImportant(important);
-        itemRepository.save(item);
+        itemService.add(title, description, important);
         return "redirect:/";
     }
     // DELETE
@@ -56,23 +56,14 @@ public class MainController {
                          @RequestParam String title,
                          @RequestParam String description,
                          @RequestParam(required = false) boolean completed,
-                         @RequestParam(required = false, defaultValue = "false") boolean important){
-        Item item = itemRepository.findById(id).orElseThrow(); // ✅ берём старый
-        item.setTitle(title);
-        item.setDescription(description);
-        item.setImportant(important);
-        item.setCompleted(completed); // 👈 вот это
-        itemRepository.save(item);
+                         @RequestParam(required = false) boolean important){
+        itemService.update(id, title, description, completed, important);
         return "redirect:/";
     }
-
-
 
     @GetMapping("/about-us")
     public String about(@RequestParam(name = "userName", required = false, defaultValue = "SAPDUDE") String userName, Model model) {
         model.addAttribute("name", userName);
         return "about";
     }
-
-
 }
