@@ -19,9 +19,9 @@ public class Item {
 
     private String title; // текст задачи
 
-    private boolean completed; // сделано или нет
+    private String description; // описание
+
+    private boolean completed; // сделано или нет - status
 
     private boolean important; // важная или нет
-
-    private String description; // описание
 }

@@ -40,7 +40,7 @@ header.container {
     align-items: center;
     margin: 40px auto 20px;
     padding: 15px 25px;
-    background: rgba(255,255,255,0.07);
+    background: rgba(255, 255, 255, 0.07);
     border-radius: 16px;
     backdrop-filter: blur(12px);
 }
@@ -73,6 +73,7 @@ header nav a::after {
 header nav a:hover::after {
     width: 100%;
 }
+
 /*----------------------------*/
 
 
@@ -80,9 +81,9 @@ header nav a:hover::after {
 div.block {
     width: 100%;
     padding: 25px;
-    border: 1px solid rgba(255,255,255,0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-bottom-width: 2px;
-    background: rgba(255,255,255,0.05);
+    background: rgba(255, 255, 255, 0.05);
     line-height: 170%;
     border-radius: 15px;
     backdrop-filter: blur(10px);
@@ -123,94 +124,8 @@ div.block {
 .presentation img:hover {
     transform: scale(1.1);
 }
+
 /*----------------------------*/
-
-/*.items {*/
-/*    display: flex;*/
-/*    float: left;*/
-/*    flex-wrap: wrap;*/
-/*    justify-content: space-between;*/
-/*    gap: 20px;*/
-/*}*/
-
-/*.items > div { !* ко всем div внутри*!*/
-/*    width: 30%;*/
-/*    margin-bottom: 30px;*/
-/*    background: rgba(0,0,0,0.6);*/
-/*    padding: 30px;*/
-/*    box-sizing: border-box;*/
-/*    border-radius: 20px;*/
-/*    transition: all 0.3s ease;*/
-/*    position: relative;*/
-/*    overflow: hidden;*/
-/*}*/
-
-/*.items > div:hover {*/
-/*    transform: translateY(-8px);*/
-/*    box-shadow: 0 10px 25px rgba(0,0,0,0.4);*/
-/*}*/
-
-/*.items > div h3 {*/
-/*    color: white;*/
-/*    margin: 10px 0;*/
-/*    font-size: 24px;*/
-/*}*/
-
-/*.items > div p {*/
-/*    color: #ddd;*/
-/*    font-size: 15px;*/
-/*}*/
-
-/*.items > div span { !*price*!*/
-/*    background: linear-gradient(135deg, #ffcbcb, #ff8fab);*/
-/*    padding: 10px 15px;*/
-/*    position: relative;*/
-/*    top: 30px;*/
-/*    font-weight: 700;*/
-/*    color: #2b2540;*/
-/*    border-radius: 8px;*/
-/*    display: inline-block;*/
-/*}*/
-
-/*add-item*/
-/*form input, form textarea {*/
-/*    width: 320px;*/
-/*    padding: 12px 15px;*/
-/*    border-radius: 8px;*/
-/*    border: 1px solid rgba(255,255,255,0.2);*/
-/*    font-size: 15px;*/
-/*    font-family: 'Merriweather', cursive;*/
-/*    display: block;*/
-/*    margin-top: 20px;*/
-/*    resize: none;*/
-/*    background: rgba(255,255,255,0.05);*/
-/*    color: white;*/
-/*    outline: none;*/
-/*    transition: 0.3s;*/
-/*}*/
-
-/*form input:focus, form textarea:focus {*/
-/*    border-color: #a8ff60;*/
-/*    box-shadow: 0 0 10px rgba(168,255,96,0.3);*/
-/*}*/
-
-/*form button {*/
-/*    margin-top: 20px;*/
-/*    padding: 12px 20px;*/
-/*    border: 0;*/
-/*    border-radius: 8px;*/
-/*    color: white;*/
-/*    cursor: pointer;*/
-/*    background: linear-gradient(135deg, cadetblue, #5f9ea0);*/
-/*    transition: all 0.3s ease;*/
-/*    font-size: 15px;*/
-/*}*/
-
-/*form button:hover {*/
-/*    background: linear-gradient(135deg, #ffcbcb, #ff8fab);*/
-/*    transform: translateY(-2px);*/
-/*}*/
-/*!*end add-item*!*/
 
 .todo-wrapper {
     max-width: 800px;
@@ -242,7 +157,7 @@ div.block {
 .todo-table {
     width: 100%;
     border-collapse: collapse;
-    background: rgba(255,255,255,0.05);
+    background: rgba(255, 255, 255, 0.05);
     border-radius: 10px;
     overflow: hidden;
 }
@@ -254,11 +169,40 @@ div.block {
 }
 
 .todo-table tr {
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .todo-table tr:hover {
-    background: rgba(255,255,255,0.08);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.edit-box {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    flex-direction: column;
+}
+
+.edit-box input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+.edit-box button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #9cff57;
+    cursor: pointer;
 }
 
 footer {

@@ -9,31 +9,49 @@
     <!--thymeleaf header-->
         <div th:replace="layaous/header.html"></div>
 
+
         <main class="container">
             <div class="todo-wrapper">
 
-                <form th:action="@{/add}" method="post" class="todo-form">
+                <form th:action="@{/item/add}" method="post" class="todo-form">
                     <input type="text" name="title" placeholder="Новая задача..." required>
+
+                    <input type="text" name="description" placeholder="Описание">
+
+                    <label>
+                        <input type="checkbox" name="important">
+                        Important
+                    </label>
                     <button type="submit">Add</button>
                 </form>
+
 
                 <table class="todo-table">
                     <thead>
                     <tr>
+                        <th>Edit</th>
                         <th>Title</th>
                         <th>Description</th>
                         <th>Status</th>
                         <th>Important</th>
+                        <th>Delete</th>
                     </tr>
                     </thead>
 
                     <tbody>
                     <tr th:each="el : ${items}">
+                        <td>
+                            <a th:href="@{'/item/edit/' + ${el.id}}">✏</a>
+                        </td>
                         <td th:text="${el.title}"></td>
                         <td th:text="${el.description}"></td>
                         <td th:text="${el.completed} ? 'Done' : 'Active'"></td>
                         <td th:text="${el.important} ? '⭐' : '❌'"></td>
+                        <td>
+                            <a th:href="@{'/item/delete/' + ${el.id}}">🗑</a>
+                        </td>
                     </tr>
+
                     </tbody>
                 </table>
 

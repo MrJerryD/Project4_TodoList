@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>EDIT</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<!--thymeleaf header-->
+<div th:replace="layaous/header.html"></div>
+
+<div class="edit-box">
+    <main class="container">
+        <form method="POST" th:action="@{'/item/edit/' + ${item.id}}">
+            <input type="text" name="title" placeholder="title edit" th:value="${item.title}">
+            <input type="text" name="description" placeholder="title info" th:value="${item.description}">
+            <label>
+                <input type="checkbox" name="completed" th:checked="${item.completed}">
+                Done
+            </label>
+            <input type="checkbox" name="important" th:checked="${item.important}">
+            <button type="submit">UPDATE</button>
+            <a th:href="@{'/item/delete/' + ${item.id}}">DELETE</a>
+        </form>
+    </main>
+</div>
+
+<!--thymeleaf footer-->
+<div th:replace="layaous/footer.html"></div>
+</body>
+</html>
