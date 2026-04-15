@@ -7,5 +7,6 @@ import java.util.List;
 
 public interface ItemRepository extends JpaRepository<Item, Long> {
 //    Iterable<Item> findAllByOrderByIdAsc(); // чтобы не сбивался id при update/delete
-    List<Item> findAllByOrderByIdAsc();
+
+    List<Item> findAllByOrderByIdAsc(); // чтобы при зминении не прыгало никуда
 }
