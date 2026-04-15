@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.List;
 import java.util.Optional;
 
 //@RestController
@@ -26,7 +27,9 @@ public class MainController {
     // Create
     @GetMapping("/")
     public String index(Model model) {
-        Iterable<Item> items = itemRepository.findAll();
+//        Iterable<Item> items = itemRepository.findAll();
+        List<Item> items = itemRepository.findAllByOrderByIdAsc();
+
         model.addAttribute("items", items);
         return "index";
     }
