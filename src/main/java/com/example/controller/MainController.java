@@ -1,5 +1,6 @@
 package com.example.controller;
 
+import com.example.dto.ItemDTO;
 import com.example.models.Item;
 import com.example.repository.ItemRepository;
 import com.example.service.ItemService;
@@ -29,38 +30,49 @@ public class MainController {
     public String index(Model model) {
 //        Iterable<Item> items = itemRepository.findAll();
         List<Item> items = itemRepository.findAllByOrderByIdAsc();
-
         model.addAttribute("items", items);
         return "index";
     }
+
+    //    @PostMapping("/item/add")
+//    public String add(@RequestParam String title,
+//                      @RequestParam String description,
+//                      @RequestParam(required = false) boolean important){
+//        itemService.add(title, description, important);
+//        return "redirect:/";
+//    }
     @PostMapping("/item/add")
-    public String add(@RequestParam String title,
-                      @RequestParam String description,
-                      @RequestParam(required = false) boolean important){
-        itemService.add(title, description, important);
+    public String add(ItemDTO itemDTO) {
+        itemService.add(itemDTO);
         return "redirect:/";
     }
+
     // DELETE
     @GetMapping("/item/delete/{id}")
-    public String delete(@PathVariable Long id){
+    public String delete(@PathVariable Long id) {
         itemRepository.deleteById(id);
         return "redirect:/";
     }
 
     //UPDATE
     @GetMapping("/item/edit/{id}")
-    public String update(@PathVariable Long id,Model model){
+    public String update(@PathVariable Long id, Model model) {
         Item item = itemRepository.findById(id).orElseThrow();
         model.addAttribute("item", item);
         return "edit";
     }
+
+    //    @PostMapping("/item/edit/{id}")
+//    public String update(@PathVariable Long id,
+//                         @RequestParam String title,
+//                         @RequestParam String description,
+//                         @RequestParam(required = false) boolean completed,
+//                         @RequestParam(required = false) boolean important){
+//        itemService.update(id, title, description, completed, important);
+//        return "redirect:/";
     @PostMapping("/item/edit/{id}")
-    public String update(@PathVariable Long id,
-                         @RequestParam String title,
-                         @RequestParam String description,
-                         @RequestParam(required = false) boolean completed,
-                         @RequestParam(required = false) boolean important){
-        itemService.update(id, title, description, completed, important);
+    public String update(ItemDTO itemDTO, @PathVariable Long id) {
+        itemService.update(id, itemDTO);
         return "redirect:/";
     }
 
